@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTRL.LER · RAD · NC</title>
+<style>
+:root{--bg:#06070b;--pn:#0e1018;--ln:#1f2330;--tx:#e6e9f2;--mu:#7b8294;--cy:#00e5ff;--gd:#ffd700;--gr:#7cfc00;--or:#ff8c00;--pk:#ff2d9a;--rd:#ff4d2d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:1100px;margin:auto;padding:14px}h1{font-size:14px;letter-spacing:.14em;margin:0;color:var(--gd)}.sub{color:var(--mu);font-size:11px}
+.g{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:12px;margin-top:12px}@media(max-width:780px){.g{grid-template-columns:1fr}}
+.b{background:var(--pn);border:1px solid var(--ln);padding:10px}svg{width:100%;display:block}
+.nd{cursor:pointer}.nd circle{fill:#0b0d14;stroke:currentColor;stroke-width:1.6}.nd:hover circle{fill:#171c2b}
+.nd text{font-size:9px;text-anchor:middle;fill:currentColor;pointer-events:none}
+.tr{fill:none;stroke:#1a1e2b;stroke-width:5}.pr{fill:none;stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:200px 200px}
+.row{display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;margin:4px 0;font-size:11px}
+.bar{height:8px;background:#161a26;border:1px solid var(--ln)}.bar i{display:block;height:100%}
+.v{text-align:right}button{font:inherit;font-size:11px;background:#0a0c12;color:var(--tx);border:1px solid var(--ln);padding:6px 9px;cursor:pointer}
+button:hover{border-color:var(--cy)}button.on{border-color:var(--gr);color:var(--gr)}button.er{border-color:var(--rd);color:var(--rd)}
+.bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.in{display:flex;gap:6px;margin-top:8px}
+input{flex:1;font:inherit;background:#07080c;color:var(--cy);border:1px solid var(--ln);padding:7px 9px;outline:none}
+#log{background:#07080c;border:1px solid var(--ln);height:230px;overflow:auto;padding:8px;margin-top:8px;white-space:pre-wrap;word-break:break-word;font-size:12px}
+.ok{color:var(--cy)}.er2{color:var(--pk)}.in2{color:var(--mu)}.hi{color:var(--gd)}.mg{color:var(--or)}
+pre{background:#07080c;border:1px solid var(--ln);padding:8px;margin:8px 0 0;max-height:200px;overflow:auto;font-size:11px;white-space:pre-wrap}
+#grid81{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:10px}
+#grid81 i{aspect-ratio:1;border:1px solid var(--ln);font-style:normal;font-size:10px;display:flex;align-items:center;justify-content:center;color:var(--tx);background:#0b0d14}
+</style></head><body><main>
+<h1>CTRL.LER · EL BURRO · RAD → NC</h1>
+<div class="sub">Rad = Oberfläche · NC = Engine · Magma = Last · Vitality = Leben · f(x)=min(x,40) · HOME 40</div>
+<div class="g">
+ <div class="b"><svg viewBox="0 0 400 400" id="svg">
+  <circle class="tr" cx="200" cy="200" r="188"/><circle class="pr" id="rm" cx="200" cy="200" r="188" stroke-dasharray="1181.4" stroke-dashoffset="1181.4" stroke="#ff8c00"/>
+  <circle class="tr" cx="200" cy="200" r="62" style="stroke-width:3"/><circle class="pr" id="ra" cx="200" cy="200" r="62" style="stroke-width:3" stroke-dasharray="389.6" stroke-dashoffset="389.6" stroke="#00e5ff"/>
+  <g id="spokes"></g><g id="nodes"></g>
+  <g id="bur" style="cursor:pointer"><circle cx="200" cy="200" r="48" fill="#12151f" stroke="#ffd700" stroke-width="1.5"/><text x="200" y="214" font-size="40" text-anchor="middle">🫏</text></g>
+ </svg><div id="grid81"></div><div class="sub" id="leg" style="margin-top:6px">9×9 = 81 Felder · gelber Rand = Feld 40 (HOME) · violett klemmt (&gt;40) · rot HOME · blau hängt vorher</div></div>
+ <div class="b">
+  <div id="bars"></div>
+  <div class="row"><span>REGLER</span><span id="rinfo" class="in2"></span><span></span></div>
+  <div class="bt">
+   <button id="bReg">ATEM · REGLER AUS</button><button id="bEr" class="er">AUSBRUCH +120°C</button><button id="bTr">TRINKEN +20%</button>
+   <button id="bEx">EXPORT</button><button id="bRs">RESET</button>
+  </div>
+  <div class="in"><input id="inp" autocomplete="off" spellcheck="false" placeholder="9 99 999 PQ HOME ORT BIOS ATEM REAL ALLES · ESSENZ…HOME"><button id="go">RUN</button></div>
+  <div id="log"></div><pre id="out" hidden></pre>
+ </div>
+</div></main>
+<script>
+(()=>{
+const HOME=40,f=x=>Math.min(x,40),f2=x=>f(f(x)),TARGET=.56,cl=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
+const $=id=>document.getElementById(id),log=$("log");
+const out=(t,c)=>{const d=document.createElement("div");d.className=c||"";d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight};
+let ROM=[];const rome=(w,c)=>{ROM.push({t:+(Date.now()/1000).toFixed(1),was:w});if(ROM.length>729)ROM.shift();if(c!==false)out(w,c||"in2")};
+
+// ---------- Vitality + Magma + Regler ----------
+const hm=e=>{const n=((e%1)+1)%1;if(n<.4){const r=n/.4;return r*r*(3-2*r)}const t=(n-.4)/.6;return 1-t*t*(3-2*t)};
+const L={ph:0,rate:12,wasser:64,met:30,mag:642,o2:50,co2:50,leben:85,bp:0,reg:false,err:0,eru:false};
+function tick(dt){
+ L.ph+=dt*L.rate/60;L.bp=hm(L.ph);const last=L.mag/1000;
+ L.o2=cl(L.bp*100*(1-last*.3)+L.wasser*.15);L.co2=cl((1-L.bp)*100*(.4+last*.6));
+ L.wasser=Math.max(0,L.wasser-dt*(.5+last*.8));
+ L.leben=cl(L.o2*.35+L.wasser*.3+(100-L.co2)*.2+(100-L.met*.4)*.15);
+ // Regler: P-Regelung der Last auf Ziel 0.56, Verstärkung wächst mit Atemrate; ohne Regler nur Abkühlen
+ if(L.reg)L.mag+=-(L.mag-TARGET*1000)*(.04+L.rate*.01)*dt;else L.mag-=2*dt;
+ L.mag=cl(L.mag,100,1000);L.err=L.mag/1000-TARGET;
+ const e=L.mag>=999.5;if(e&&!L.eru)rome("ERUPTION 1000°C – Regler "+(L.reg?"bremst":"AUS, nichts bremst"),"er2");L.eru=e;
+ if(L.wasser<30){L.wasser=Math.min(100,L.wasser+20);rome("AUTO-TRINKEN Wasser "+Math.round(L.wasser)+"%","ok")}
+}
+const homeBereich=()=>Math.abs(L.err)<.08;
+
+// ---------- NC-Pipeline (9 Schritte) ----------
+const SRC=[{id:"wurzel.729",n:[3,9,81,729,2187,40]},
+ {id:"hoelle.24",n:[42,40,89,38,40,76,89,44,12,40,86,40,64,41,81,40,18,72,40,86,50,33,34,9]},
+ {id:"leben.1389",n:[1389,100,16,4,28,14,61,158,20,20]},{id:"grab.270",n:[100,100,6,240,100,2.96]},
+ {id:"moin.wind",n:[15,81,6.9,237,13.4,28,1,38,2268]}];
+const nums=()=>SRC.flatMap(s=>s.n);let R={},step=0;
+const J={codec:"ENCODE",seed:729,stufen:["729k","81k","9k","3k"],score:84,home:40};
+const cells=()=>{const a=nums();return Array.from({length:81},(_,i)=>i<a.length?a[i]:null)};
+const NC=[
+ ["ESSENZ","111 BIOS",()=>({formel:"f(x)=min(x,40)",home:HOME})],
+ ["SCAN","222 VERBUND",()=>({seed:J.seed,l81:Math.floor(J.seed/9),l9:Math.floor(J.seed/81),l3:Math.floor(J.seed/243),home:J.home,zeile:Math.floor(J.home/9),spalte:J.home%9})],
+ ["SCSI","333 RECALL",()=>{const c=cells();return{raster:c,belegt:c.filter(x=>x!==null).length,leer:c.filter(x=>x===null).length}}],
+ ["RAID","444 PEAK",()=>{const c=R.scsi.raster.filter(x=>x!==null);return{klemmt:c.filter(x=>x>HOME).length,home:c.filter(x=>x===HOME).length,unter:c.filter(x=>x<HOME).length}}],
+ ["SLI","555 ABWEHR",()=>({landet:R.raid.klemmt+R.raid.home,haengt:R.raid.unter})],
+ ["ATTACK","666 ENERGIE",()=>{const a=nums();return{werte:a.length,geklemmt:a.filter(x=>x>HOME).length,max:Math.max(...a)}}],
+ ["DEFEND","777 CO2",()=>{const a=nums(),m=a.filter(x=>x>HOME).length;return{maske:"Wright TMP Rär Maske",maskiert:m,durch:a.length-m}}],
+ ["FUSION","888 ATOM",()=>{const a=nums(),k=a.filter(x=>f2(x)===f(x)).length;return{pruefung:"f(f(x))=f(x)",ok:k,von:a.length,hinweis:"gilt bei min(x,40) per Definition"}}],
+ ["HOME","999 BENCH",()=>({home:HOME,f:f(HOME),f2:f2(HOME),landet:R.sli.landet,haengt:R.sli.haengt})]];
+function ncStep(i){const [n,c,fn]=NC[i];const r=fn();R[n.toLowerCase()]=r;step=i+1;rome("NC."+n+"  # "+c,"in2");out(JSON.stringify(r.raster?{...r,raster:undefined}:r),"ok");return r}
+async function alles(){
+ if(step===0)ncStep(0);
+ while(step<9){await new Promise(r=>setTimeout(r,260));ncStep(step)}
+}
+
+// HOME meldet 1x pro Übergang (fertig / nicht fertig)
+let homeGemeldet=null;const meldeHome=(ok,t)=>{if(homeGemeldet===ok)return;homeGemeldet=ok;out(t,ok?"hi":"er2")};
+// ---------- Rad: jeder Knoten = echter Befehl ----------
+const RAD={
+ "9":()=>({raum:"9 EVIG",zustand:"fertig ewig"}),
+ "99":()=>({raum:"99 EDIT TOR",hh_tor:"OFFEN"}),
+ "999":()=>({raum:"999 NUTZ BENCH",bank:"alle 9 bereit"}),
+ "PQ":()=>({raum:"PQ",frage:"Wo war ich davor?",antwort:"Vor der Frage war die Frage."}),
+ "ORT":()=>({raum:"ORT",hand_von_6:["HBT","HTB","BHT","BTH","THB","TBH"]}),
+ "REAL":()=>({raum:"REAL.PC",kaiser_drache:"55 = beides zugleich"}),
+ "BIOS":()=>{if(step===0){ncStep(0);return{raum:"BIOS",sagt:"Start. NC.ESSENZ 111 geladen."}}return{raum:"BIOS",sagt:"läuft schon – Pipeline "+step+"/9"}},
+ "ATEM":()=>{L.reg=!L.reg;setReg();return{raum:"ATEM",regler:L.reg?"EIN":"AUS",ziel:TARGET,last:+(L.mag/1000).toFixed(3)}},
+ "HOME":()=>{
+   const ok=step>=9&&homeBereich();
+   const r={raum:"HOME",zeige:HOME,f:f(HOME),f2:f2(HOME),pipeline:step+"/9",last:+(L.mag/1000).toFixed(3),ziel:TARGET,im_home_bereich:homeBereich(),fertig:ok};
+   meldeHome(ok,ok?"HOME 40 ✓ – Pipeline fertig und Last im HOME-Bereich":"HOME zeigt 40 – noch nicht fertig: "+(step<9?"Pipeline "+step+"/9 (ALLES drücken). ":"")+(homeBereich()?"":"Last "+(L.mag/1000).toFixed(2)+" ≠ Ziel 0.56 (ATEM-Regler an)."));
+   return r},
+ "ALLES":()=>{alles().then(()=>{out("ALLES: Pipeline 9/9 · Leben "+Math.round(L.leben)+"% · ROME "+ROM.length,"hi")});return{raum:"ALLES",module:["9","99","999","PQ","HOME","ORT","BIOS","ATEM","REAL","ALLES"],start:"Auto Attack läuft"}}
+};
+const NODES=["9","99","999","PQ","HOME","ORT","BIOS","ATEM","REAL","ALLES"],COL=["#7cfc00","#ffd700","#00e5ff","#a855f7","#ffd700","#00e5ff","#ff8c00","#7cfc00","#ffd700","#ff2d9a"];
+const NS="http://www.w3.org/2000/svg",mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+NODES.forEach((n,i)=>{const a=i/10*Math.PI*2-Math.PI/2,x=200+Math.cos(a)*135,y=200+Math.sin(a)*135;
+ $("spokes").appendChild(mk("line",{x1:200,y1:200,x2:x,y2:y,stroke:COL[i],"stroke-opacity":.25,"stroke-dasharray":"3 4"}));
+ const g=mk("g",{class:"nd",style:"color:"+COL[i]});g.appendChild(mk("circle",{cx:x,cy:y,r:26}));
+ const t=mk("text",{x,y:y+3});t.textContent=n;g.appendChild(t);g.onclick=()=>klick(n);$("nodes").appendChild(g)});
+function klick(n){out("> RAD "+n,"in2");const r=RAD[n]();rome("RAD Klick "+n,false);if(n!=="HOME")out(JSON.stringify(r),"ok")}
+
+// ---------- Eingabe / Befehle ----------
+function cmd(raw){
+ let c=String(raw).trim().toUpperCase().replace(/^NC\./,"");if(!c)return;
+ if(RAD[c])return klick(c);
+ if(c==="AUSBRUCH")return ausbruch();if(c==="TRINKEN")return trinken();if(c==="EXPORT")return exp();if(c==="RESET")return reset();
+ if(c==="STATUS")return out(JSON.stringify(status()),"ok");
+ const i=NC.findIndex(x=>x[0]===c);
+ if(i<0)return out("Unbekannt: "+c+" · Rad hat: "+NODES.join(" "),"er2");
+ if(i!==step)return out(step>=9?"Pipeline fertig. EXPORT oder RESET.":"Erwartet: NC."+NC[step][0]+" (nicht NC."+c+")","er2");
+ ncStep(i);
+}
+const ausbruch=()=>{L.mag=Math.min(1000,L.mag+120);rome("AUSBRUCH → Magma "+Math.round(L.mag)+"°C","mg")};
+const trinken=()=>{L.wasser=Math.min(100,L.wasser+20);rome("TRINKEN → Wasser "+Math.round(L.wasser)+"%","ok")};
+function setReg(){$("bReg").textContent="ATEM · REGLER "+(L.reg?"EIN":"AUS");$("bReg").className=L.reg?"on":"";rome("REGLER "+(L.reg?"EIN":"AUS"),"in2")}
+const status=()=>({atem:+(L.bp*100).toFixed(1),o2:+L.o2.toFixed(1),co2:+L.co2.toFixed(1),wasser:+L.wasser.toFixed(1),leben:+L.leben.toFixed(1),magma_C:+L.mag.toFixed(0),last:+(L.mag/1000).toFixed(3),ziel:TARGET,regler:L.reg,eruption:L.eru});
+function reset(){Object.assign(L,{ph:0,wasser:64,mag:642,reg:false,eru:false});R={};step=0;homeGemeldet=null;ROM=[];log.innerHTML="";$("out").hidden=true;$("bReg").textContent="ATEM · REGLER AUS";$("bReg").className="";out("RESET – zurück auf BIOS.","in2")}
+function exp(){
+ const j=JSON.stringify({home:HOME,pipeline:step+"/9",fertig:step>=9&&homeBereich(),nc:R,leben:status(),rome:ROM},null,2),o=$("out");o.textContent=j;o.hidden=false;
+ const fb=()=>{const t=document.createElement("textarea");t.value=j;document.body.appendChild(t);t.select();try{document.execCommand("copy");out("Kopiert.","ok")}catch(e){out("Kopieren nicht möglich – Text unten markieren.","er2")}t.remove()};
+ navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(j).then(()=>out("Kopiert.","ok"),fb):fb();
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download="rome_auto.json";document.body.appendChild(a);a.click();a.remove();out("Download: rome_auto.json","ok")}catch(e){out("Download blockiert.","er2")}
+}
+
+// ---------- Anzeige ----------
+const BARS=[["ATEM","atem","#00e5ff"],["O₂","o2","#7cfc00"],["CO₂","co2","#ff8c00"],["WASSER","wasser","#4a9fe0"],["LEBEN","leben","#ffd700"],["MAGMA","mag","#ff4d2d"]];
+$("bars").innerHTML=BARS.map(b=>`<div class="row"><span>${b[0]}</span><div class="bar"><i id="b_${b[1]}" style="background:${b[2]}"></i></div><span class="v" id="v_${b[1]}"></span></div>`).join("");
+let rk=-1;
+function drawRaster(){
+ if(rk===step)return;rk=step;
+ const c=step>=3&&R.scsi?R.scsi.raster:null;let h="";
+ for(let i=0;i<81;i++){
+  const x=c?c[i]:null;let bg="#0b0d14",t="";
+  if(x!==null){t=String(x);
+   if(step>=5)bg=x>=HOME?"#FF4040":"#0080FF";
+   else if(step>=4)bg=x>HOME?"#8000FF":x===HOME?"#FF4040":"#1b2030";}
+  h+='<i style="background:'+bg+';'+(i===40?'outline:2px solid #ffd700;':'')+'" title="'+(x===null?"leer":x+" → "+f(x))+'">'+t+'</i>';
+ }
+ $("grid81").innerHTML=h;
+}
+function draw(){
+ drawRaster();
+ const val={atem:L.bp*100,o2:L.o2,co2:L.co2,wasser:L.wasser,leben:L.leben,mag:L.mag/10};
+ for(const k in val){$("b_"+k).style.width=val[k]+"%";$("v_"+k).textContent=k==="mag"?Math.round(L.mag)+"°C":Math.round(val[k])+"%"}
+ $("ra").setAttribute("stroke-dashoffset",389.6*(1-L.bp));$("rm").setAttribute("stroke-dashoffset",1181.4*(1-L.mag/1000));
+ $("bur").setAttribute("transform","translate(200 200) scale("+(.94+L.bp*.18)+") translate(-200 -200)");
+ $("rinfo").textContent="Last "+(L.mag/1000).toFixed(3)+" · Ziel "+TARGET+" · Fehler "+(L.err>=0?"+":"")+L.err.toFixed(3)+(homeBereich()?" · HOME-Bereich":"");
+}
+$("bur").onclick=()=>{L.ph=0;rome("tiefer Atemzug – O₂ steigt","ok")};
+$("bReg").onclick=()=>{L.reg=!L.reg;setReg()};$("bEr").onclick=ausbruch;$("bTr").onclick=trinken;$("bEx").onclick=exp;$("bRs").onclick=reset;
+$("go").onclick=()=>{cmd($("inp").value);$("inp").value=""};
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"){cmd(e.target.value);e.target.value=""}});
+let t0=performance.now();setInterval(()=>{const n=performance.now(),dt=Math.min((n-t0)/1000,.25);t0=n;tick(dt);draw()},100);
+out("Bereit. Kein Boot-Text mit festen „OK“ – gezeigt wird nur, was wirklich läuft.","in2");
+out("Rad anklicken oder ALLES (Auto Attack durch alle 9 NC-Schritte). HOME meldet erst fertig, wenn Pipeline 9/9 und Last im HOME-Bereich ist.","in2");
+draw();
+})();
+</script></body></html>
